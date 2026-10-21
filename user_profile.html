@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <main class="container">
+
+    <!-- Hero Header -->
+    <section class="profile-hero">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" class="profile-avatar" alt="Avatar">
+
+      <div class="profile-info">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h1 class="profile-name">Daur</h1>
+          <button class="btn-edit" id="followBtn" onclick="toggleFollow()">Following</button>
+        </div>
+        <div class="profile-handle">@daur · Member since 2024 · Almaty</div>
+
+        <p class="profile-bio" id="bioText">
+          Obsessed with deep narrative CRPGs, atmospheric metroidvanias, and intricate worldbuilding. Tracking my 2026 gaming backlog and writing player essays.
+        </p>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" id="statGames">48</span>
+            <span class="stat-label">Games Logged</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--lb-green);">380</span>
+            <span class="stat-label">Hours Logged</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--lb-blue);">3</span>
+            <span class="stat-label">Curated Lists</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--lb-orange);">18</span>
+            <span class="stat-label">Reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Letterboxd Signature: "Favorite Four" -->
+    <section>
+      <div class="section-title">
+        <span>Favorite Games (Top 4)</span>
+        <span style="font-size: 11px; color: var(--lb-muted);">Letterboxd Showcase</span>
+      </div>
+
+      <div class="fav-four-grid">
+        <!-- 1 -->
+        <div class="fav-card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop" alt="Elden Ring">
+          <div class="fav-overlay">
+            <div>
+              <strong style="color: #fff; font-size: 12px; display: block;">Elden Ring</strong>
+              <span style="font-size: 11px; color: var(--lb-muted);">2022</span>
+            </div>
+            <span class="stars">★ 5.0</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="fav-card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=700&auto=format&fit=crop" alt="Baldur's Gate 3">
+          <div class="fav-overlay">
+            <div>
+              <strong style="color: #fff; font-size: 12px; display: block;">Baldur's Gate 3</strong>
+              <span style="font-size: 11px; color: var(--lb-muted);">2023</span>
+            </div>
+            <span class="stars">★ 5.0</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="fav-card">
+          <img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?q=80&w=700&auto=format&fit=crop" alt="Hollow Knight">
+          <div class="fav-overlay">
+            <div>
+              <strong style="color: #fff; font-size: 12px; display: block;">Hollow Knight</strong>
+              <span style="font-size: 11px; color: var(--lb-muted);">2017</span>
+            </div>
+            <span class="stars">★ 5.0</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="fav-card">
+          <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=700&auto=format&fit=crop" alt="Disco Elysium">
+          <div class="fav-overlay">
+            <div>
+              <strong style="color: #fff; font-size: 12px; display: block;">Disco Elysium</strong>
+              <span style="font-size: 11px; color: var(--lb-muted);">2021</span>
+            </div>
+            <span class="stars">★ 5.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Playthroughs -->
+    <section>
+      <div class="section-title">
+        <span>Recent Playthroughs</span>
+        <a href="diary.html" style="font-size: 11px; color: var(--lb-muted); text-transform: none;">View Diary →</a>
+      </div>
+
+      <div class="recent-row">
+        <div class="thumb-card" title="Baldur's Gate 3 (★ 5.0)"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=700&auto=format&fit=crop"></div>
+        <div class="thumb-card" title="Elden Ring (★ 5.0)"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop"></div>
+        <div class="thumb-card" title="Hades II (★ 4.5)"><img src="https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=700&auto=format&fit=crop"></div>
+        <div class="thumb-card" title="Cyberpunk 2077 (★ 4.5)"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=700&auto=format&fit=crop"></div>
+        <div class="thumb-card" title="Hollow Knight (★ 5.0)"><img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?q=80&w=700&auto=format&fit=crop"></div>
+        <div class="thumb-card" title="Disco Elysium (★ 5.0)"><img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=700&auto=format&fit=crop"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleFollow() {
+      const btn = document.getElementById('followBtn');
+      if (btn.textContent === 'Following') {
+        btn.textContent = 'Follow';
+        btn.style.backgroundColor = 'var(--lb-green)';
+        btn.style.color = '#000';
+      } else {
+        btn.textContent = 'Following';
+        btn.style.backgroundColor = 'var(--lb-card)';
+        btn.style.color = '#fff';
+      }
+    }
+  </script>
+ {% endblock %}
