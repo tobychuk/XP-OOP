@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block active_nav %}
+<nav class="nav-links">
+  <a href="/">Home</a>
+  <a href="/diary">Diary</a>
+  <a href="/reviews">Review</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="section-header">
+    <h2 class="section-title">Search results{% if query %}: {{ query }}{% endif %}</h2>
+    <span style="font-size: 12px; color: var(--lb-muted);">
+    </span>
+  </div>
+
+  <div class="poster-grid" id="gamesGrid">
+    {% if game %}
+      <a href="{{ url_for('game_detail', game_id=game.id) }}" class="poster-card">
+        {% if game.image %}
+          <img src="{{ game.image }}" alt="{{ game.title }} cover">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop" alt="No cover available">
+        {% endif %}
+        <div class="poster-overlay">
+          <div>
+            <div class="overlay-title">{{ game.title }}</div>
+            <div class="overlay-year">{{ game.year or "year unknown" }}</div>
+          </div>
+          <div class="overlay-rating">
+            {{ game.rating if game.rating is not none else "N/A" }}/100
+          </div>
+        </div>
+      </a>
+    {% elif query %}
+      <p>No results for "{{ query }}".</p>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

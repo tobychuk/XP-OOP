@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create profile</title>
+</head>
+<body>
+    <h1>Create your profile</h1>
+
+    <form method="POST" action="{{ url_for('create_profile') }}">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.name.label }}<br>
+            {{ form.name(placeholder="Your name") }}
+            {% for error in form.name.errors %}
+                <span style="color:red">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.username.label }}<br>
+            {{ form.username }}
+            {% for error in form.username.errors %}
+                <span style="color:red">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.town.label }}<br>
+            {{ form.town }}
+        </p>
+
+        <p>
+            {{ form.bio.label }}<br>
+            {{ form.bio(rows=4, cols=40) }}
+        </p>
+
+        {{ form.submit }}
+    </form>
+</body>
+</html>
