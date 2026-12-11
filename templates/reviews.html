@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block active_nav %}
+<nav class="nav-links">
+  <a href="/">Home</a>
+  <a href="/diary">Diary</a>
+  <a href="/reviews" class="active">Reviews</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+{# Rating enum name -> number of stars #}
+{% set rating_stars = {'POOR': 1, 'FAIR': 2, 'GOOD': 3, 'VERY_GOOD': 4, 'EXCELLENT': 5} %}
+
+<main class="container">
+  <div class="section-header">
+    <h2 class="section-title">
+      Recent Reviews{% if game_title %} · {{ game_title }}{% endif %}
+    </h2>
+    <span style="font-size: 12px; color: var(--lb-muted);">
+      Showing {{ reviews|length }} latest
+    </span>
+  </div>
+
+  {% for review in reviews %}
+  {% set n = rating_stars.get(review.rating.name, 0) %}
+  <article class="review-card">
+
+    <!-- Game poster -->
+    <a href="{{ url_for('game_detail', game_id=review.game_id) }}" class="review-poster">
+      <img src="{{ review.image }}" alt="{{ review.game }} cover">
+    </a>
+
+    <div class="review-body">
+      <!-- Title + platform badge -->
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="{{ url_for('game_detail', game_id=review.game_id) }}"
+           style="color: #fff; font-weight: 800; font-size: 16px;">
+          {{ review.game }}
+        </a>
+        <span class="badge badge-platform">{{ review.platform.value }}</span>
+      </div>
+
+      <!-- Reviewer + stars -->
+      <div class="review-user-row">
+<a href="{{ url_for('public_profile', username=review.user.username) }}">@{{ review.user.username }}</a>        <span class="stars" title="{{ review.rating.value }}">{{ '★' * n }}{{ '☆' * (5 - n) }}</span>
+        <span style="font-size: 11px; color: var(--lb-muted);">{{ review.rating.value }}</span>
+      </div>
+
+      <!-- Review text -->
+      {% if review.context %}
+      <p class="review-text">{{ review.context }}</p>
+      {% else %}
+      <p class="review-text" style="font-style: italic; color: var(--lb-muted);">No written review.</p>
+      {% endif %}
+
+      <!-- Footer: hours + date -->
+      <div style="display: flex; gap: 14px; font-size: 11px; color: var(--lb-muted);">
+        {% if review.hours %}
+        <span><strong style="color: var(--lb-green);">{{ review.hours }}</strong> hours played</span>
+        {% endif %}
+        <span>{{ review.created_at.strftime('%b %d, %Y') }}</span>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div style="text-align: center; padding: 60px 0; color: var(--lb-muted);">
+    <p style="font-size: 14px;">No reviews yet. Be the first to log one!</p>
+  </div>
+  {% endfor %}
+</main>
+{% endblock %}

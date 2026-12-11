@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+      {% block active_nav %}
+      <nav class="nav-links">
+        <a href="/">Games</a>
+        <a href="/diary" class="active">Diary</a>
+        <a href="/reviews">Reviews</a>
+
+      </nav>
+      {% endblock %}
+{% block content %}
+  <!-- Diary Main -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1 style="font-size: 24px; font-weight: 800; color: #fff; margin: 0;">Playthrough Diary</h1>
+        <p style="font-size: 12px; color: var(--lb-muted); margin: 4px 0 0 0;">History of played games</p>
+      </div>
+
+      <!-- Live Platform Filter Buttons -->
+      <div style="display: flex; gap: 8px;">
+        <button onclick="filterDiary('all')" class="btn-filter active" id="filter-all">All</button>
+        <button onclick="filterDiary('PC')" class="btn-filter" id="filter-PC">PC</button>
+        <button onclick="filterDiary('Xbox')" class="btn-filter" id="filter-Xbox">Xbox</button>
+        <button onclick="filterDiary('PlayStation')" class="btn-filter" id="filter-PlayStation">PlayStation</button>
+        <button onclick="filterDiary('Nintendo Switch')" class="btn-filter" id="filter-Nintendo Switch">Nintendo Switch</button>
+
+      </div>
+    </div>
+
+    <!-- Letterboxd Diary Table -->
+    <div class="diary-table-wrapper">
+      <table class="diary-table">
+        <thead>
+          <tr>
+            <th style="width: 120px;">Date</th>
+            <th style="width: 50px;">Cover</th>
+            <th>Name</th>
+            <th style="width: 120px;">Hours</th>
+            <th style="width: 140px;">Platform</th>
+            <th style="width: 120px;">Rating</th>
+          </tr>
+        </thead>
+        <tbody id="diaryTableBody">
+          {% for log in user.logs | reverse %}
+          <tr data-platform="{{log.platform.value}}">
+            <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">{{log.created_at.strftime('%Y-%m-%d')}}</td>
+            <td><img src="{{log.image}}" class="diary-thumb"></td>
+            <td>
+              <strong style="color: #fff; font-size: 14px;">{{ log.game }}</strong>
+              <div style="font-size: 11px; color: var(--lb-muted); font-style: italic; margin-top: 2px;">“{{log.context| truncate(50)}}”</div>
+            </td>
+            <td style="font-family: monospace; font-size: 12px;">{{log.hours}} hours
+            <td style="font-family: monospace; font-size: 12px;">{{log.platform.value}}
+            <td><span class="stars">★{{log.rating.value}}</span></td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <style>
+    .btn-filter {
+      background-color: var(--lb-card);
+      border: 1px solid var(--lb-border);
+      color: var(--lb-muted);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-filter.active, .btn-filter:hover {
+      color: #fff;
+      border-color: var(--lb-green);
+    }
+  </style>
+
+  <!-- JavaScript Filtering Logic -->
+  <script>
+    function filterDiary(platform) {
+      // Update button styles
+      document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter rows
+      const rows = document.querySelectorAll('#diaryTableBody tr');
+      rows.forEach(row => {
+        if (platform === 'all' || row.getAttribute('data-platform') === platform) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function openDiaryLogModal() {
+      const title = prompt('Enter game title to log:');
+      if (title) {
+        const rating = prompt('Rating (e.g. 5.0):', '5.0');
+        const platform = prompt('Platform (e.g. PC, PlayStation 5):', 'PC');
+
+        // Add new row via client-side DOM manipulation
+        const tbody = document.getElementById('diaryTableBody');
+        const newRow = document.createElement('tr');
+        newRow.setAttribute('data-platform', platform);
+        newRow.innerHTML = `
+          <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">Today</td>
+          <td><div style="width: 36px; height: 50px; background: #2c3440; border-radius: 4px;"></div></td>
+          <td><strong style="color: #fff; font-size: 14px;">${title}</strong></td>
+          <td style="font-family: monospace; font-size: 12px;">${platform}</td>
+          <td><span class="stars">★ ${rating}</span></td>
+          <td style="text-align: center;"><span class="heart-liked">♥</span></td>
+        `;
+        tbody.prepend(newRow);
+      }
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+        {% block log_out %}
+<a href="{{ url_for('logout') }}" style="font-size: 11px; color: var(--lb-muted); text-transform: none;">Log Out</a>
+        {% endblock %}
+{% block content %}
+  <main class="container">
+
+    <!-- Hero Header -->
+    <section class="profile-hero">
+
+      <div class="profile-info">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h1 class="profile-name">{{user.name}}</h1>
+{% if is_own %}
+          <a href="{{ url_for('update_profile') }}">
+          <button class="btn-edit" id="followBtn">Edit Profile</button>
+            </a>
+{% endif %}
+        </div>
+        <div class="profile-handle">{{user.username}} · Member since {{user.created_at.strftime("%b %d, %Y")}} · {{user.town}}</div>
+
+        <p class="profile-bio" id="bioText">
+          {{user.bio}}
+        </p>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--lb-green);">{{user.hours_logged}}</span>
+            <span class="stat-label">Hours Logged</span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--lb-orange);">{{user.logs | count}}</span>
+            <span class="stat-label">Reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+
+      <div class="section-title">
+        <span>Favorite Games. (p.s. excellent rated)</span>
+        <span style="font-size: 11px; color: var(--lb-muted);">XP Showcase</span>
+      </div>
+
+      <div class="fav-four-grid">
+              {% for log in fav_logs %}
+        <!-- 1 -->
+        <div class="fav-card">
+          <img src="{{ log.image }}" alt="Elden Ring">
+          <div class="fav-overlay">
+            <div>
+              <a href="{{ url_for('game_detail', game_id=log.game_id) }}"><strong style="color: #fff; font-size: 12px; display: block;">{{ log.game }}</strong></a>
+              <span style="font-size: 11px; color: var(--lb-muted);">{{ log.year }}</span>
+            </div>
+            <span class="stars"> {{ log.hours |int }} HOURS PLAYED!</span>
+          </div>
+        </div>
+              {% endfor %}
+      </div>
+
+    </section>
+
+    <!-- Recent Playthroughs -->
+    <section>
+      <div class="section-title">
+        <span>Most Recent Played</span>
+        <a href="/diary" style="font-size: 11px; color: var(--lb-muted); text-transform: none;">View Diary →</a>
+      </div>
+
+      <div class="recent-row">
+        {% for log in recent_logs %}
+        <div class="thumb-card">
+          <a href="{{ url_for('game_detail', game_id=log.game_id) }}"><img src="{{ log.image }}" alt="Elden Ring"></a>
+          <div>
+            <div>
+              <a href="{{ url_for('game_detail', game_id=log.game_id) }}"><strong style="color: #fff; font-size: 12px; display: block;">{{ log.game }}</strong></a>
+              <span style="font-size: 11px; color: var(--lb-muted);">{{ log.year }}</span>
+            </div>
+          </div>
+      </div>
+        {% endfor %}
+
+    </section>
+
+  </main>
+
+  <script>
+    function toggleFollow() {
+      const btn = document.getElementById('followBtn');
+      if (btn.textContent === 'Following') {
+        btn.textContent = 'Follow';
+        btn.style.backgroundColor = 'var(--lb-green)';
+        btn.style.color = '#000';
+      } else {
+        btn.textContent = 'Following';
+        btn.style.backgroundColor = 'var(--lb-card)';
+        btn.style.color = '#fff';
+      }
+    }
+  </script>
+ {% endblock %}

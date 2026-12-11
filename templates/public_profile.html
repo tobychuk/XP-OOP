@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block active_nav %}
+<nav class="nav-links">
+  <a href="/">Home</a>
+  <a href="/diary">Diary</a>
+  <a href="/reviews">Reviews</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+{% set rating_stars = {'POOR': 1, 'FAIR': 2, 'GOOD': 3, 'VERY_GOOD': 4, 'EXCELLENT': 5} %}
+
+<!-- Profile header -->
+<section style="background-color: var(--lb-surface); border-bottom: 1px solid var(--lb-border); padding: 36px 16px;">
+  <div style="max-width: 1140px; margin: 0 auto; display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+
+    <!-- Avatar (first letter of the name) -->
+    <div style="width: 96px; height: 96px; border-radius: 50%; background-color: var(--lb-card); border: 2px solid var(--lb-green); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; color: var(--lb-green);">
+      {{ (user.name or user.username)[0]|upper }}
+    </div>
+
+    <div style="flex: 1 1 300px;">
+      <h1 style="color: #fff; font-size: 28px; font-weight: 800; margin: 0 0 4px 0;">{{ user.name }}</h1>
+      <div style="font-size: 13px; color: var(--lb-muted); margin-bottom: 10px;">
+        @{{ user.username }}{% if user.town %} · {{ user.town }}{% endif %}
+      </div>
+      {% if user.bio %}
+      <p style="font-size: 13px; color: var(--lb-text); line-height: 1.6; max-width: 600px; margin: 0;">{{ user.bio }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Stats -->
+    <div style="display: flex; gap: 28px; text-align: center;">
+      <div>
+        <div style="color: #fff; font-size: 22px; font-weight: 800;">{{ user.logs|length }}</div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;">Games logged</div>
+      </div>
+      <div>
+        <div style="color: var(--lb-green); font-size: 22px; font-weight: 800;">{{ user.hours_logged or 0 }}</div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;">Hours played</div>
+      </div>
+      <div>
+        <div style="color: #fff; font-size: 22px; font-weight: 800;">{{ user.created_at.strftime('%b %Y') }}</div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;">Member since</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Favorites -->
+<main class="container">
+  <div class="section-header">
+    <h2 class="section-title">{{ user.name }}'s Favorites</h2>
+    <span style="font-size: 12px; color: var(--lb-muted);">Rated Excellent</span>
+  </div>
+
+  {% if fav_logs %}
+  <div class="poster-grid">
+    {% for log in fav_logs %}
+    <a href="{{ url_for('game_detail', game_id=log.game_id) }}" class="poster-card">
+      <img src="{{ log.image }}" alt="{{ log.game }}">
+      <div class="poster-overlay">
+        <div>
+          <div class="overlay-title">{{ log.game }}</div>
+          <div class="overlay-year">{{ log.platform.value }}</div>
+        </div>
+        <div class="overlay-rating">★★★★★</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="font-size: 13px; color: var(--lb-muted);">No favorites yet.</p>
+  {% endif %}
+</main>
+
+<!-- Recent logs -->
+<main class="container">
+  <div class="section-header">
+    <h2 class="section-title">Recent Activity</h2>
+    <span style="font-size: 12px; color: var(--lb-muted);">Latest {{ recent_logs|length }}</span>
+  </div>
+
+  {% for log in recent_logs %}
+  {% set n = rating_stars.get(log.rating.name, 0) %}
+  <article class="review-card">
+    <a href="{{ url_for('game_detail', game_id=log.game_id) }}" class="review-poster">
+      <img src="{{ log.image }}" alt="{{ log.game }} cover">
+    </a>
+
+    <div class="review-body">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="{{ url_for('game_detail', game_id=log.game_id) }}" style="color: #fff; font-weight: 800; font-size: 16px;">{{ log.game }}</a>
+        <span class="badge badge-platform">{{ log.platform.value }}</span>
+      </div>
+
+      <div class="review-user-row">
+        <span class="stars">{{ '★' * n }}{{ '☆' * (5 - n) }}</span>
+        <span style="font-size: 11px; color: var(--lb-muted);">{{ log.rating.value }}</span>
+      </div>
+
+      {% if log.context %}
+      <p class="review-text">{{ log.context }}</p>
+      {% endif %}
+
+      <div style="display: flex; gap: 14px; font-size: 11px; color: var(--lb-muted);">
+        {% if log.hours %}
+        <span><strong style="color: var(--lb-green);">{{ log.hours }}</strong> hours played</span>
+        {% endif %}
+        <span>{{ log.created_at.strftime('%b %d, %Y') }}</span>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <p style="font-size: 13px; color: var(--lb-muted);">{{ user.name }} hasn't logged any games yet.</p>
+  {% endfor %}
+</main>
+{% endblock %}
