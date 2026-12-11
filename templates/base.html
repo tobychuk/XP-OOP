@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -160,4 +161,169 @@
     }
   </script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> XP — Track Games You Play</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <div class="brand-dots">
+          <span class="brand-dot dot-green"></span>
+          <span class="brand-dot dot-blue"></span>
+          <span class="brand-dot dot-orange"></span>
+        </div>
+        <span class="brand-title">XP</span>
+      </a>
+      {% block active_nav %}
+
+      {% endblock %}
+      <div class="nav-actions">
+        <form method="GET" action="{{ url_for('search') }}">
+        <input type="text" name='query' placeholder="Search Games..." class="search-input">
+          </form>
+        <a href="index.html"><button type="button"  class="btn-log">
+          <span>+</span>
+          <span>Log</span>
+        </button>
+          </a>
+      <nav class="nav-links">
+        <a href="/user_profile">Profile</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  {% block content %}
+
+  {% endblock %}
+
+  <!-- Interactive Log Modal -->
+  <div id="log-game-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">+ Log or Review a Game</h3>
+        <button type="button" onclick="closeLogModal()" style="background: none; border: none; color: var(--lb-muted); font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="logForm" class="modal-body" onsubmit="handleLogSubmit(event)">
+        <div class="form-group">
+          <label>Game Title</label>
+          <select id="logGameSelect" class="form-select" required>
+            <option value="Elden Ring">Elden Ring (2022)</option>
+            <option value="Baldur's Gate 3">Baldur's Gate 3 (2023)</option>
+            <option value="Hades II">Hades II (2024)</option>
+            <option value="Hollow Knight">Hollow Knight (2017)</option>
+            <option value="Cyberpunk 2077">Cyberpunk 2077 (2023)</option>
+            <option value="Disco Elysium">Disco Elysium (2021)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label>Rating</label>
+            <select id="logRatingSelect" class="form-select" style="color: var(--lb-green); font-weight: 700;">
+              <option value="5.0">★★★★★ (5.0)</option>
+              <option value="4.5">★★★★½ (4.5)</option>
+              <option value="4.0">★★★★ (4.0)</option>
+              <option value="3.5">★★★½ (3.5)</option>
+              <option value="3.0">★★★ (3.0)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Platform</label>
+            <select id="logPlatformSelect" class="form-select">
+              <option value="PC">PC</option>
+              <option value="PlayStation 5">PlayStation 5</option>
+              <option value="Xbox Series X">Xbox Series X</option>
+              <option value="Nintendo Switch">Nintendo Switch</option>
+              <option value="Steam Deck">Steam Deck</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center;">
+          <div class="form-group">
+            <label>Date Played</label>
+            <input type="date" id="logDateInput" class="form-input">
+          </div>
+
+          <div style="padding-top: 18px;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: #fff;">
+              <input type="checkbox" id="logLikedCheckbox" style="accent-color: var(--lb-orange);">
+              <span>Like ♥</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Review / Notes</label>
+          <textarea id="logReviewText" rows="3" placeholder="What stood out during your playthrough?" class="form-textarea"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button type="button" onclick="closeLogModal()" style="background: none; border: 1px solid var(--lb-border); color: var(--lb-muted); padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+            Cancel
+          </button>
+          <button type="submit" class="btn-log">
+            Save Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Set default date to today
+    document.getElementById('logDateInput').value = new Date().toISOString().split('T')[0];
+
+    // Open/Close modal
+    function openLogModal(gameTitle = '') {
+      const modal = document.getElementById('log-game-modal');
+      modal.classList.remove('hidden');
+      if (gameTitle) {
+        document.getElementById('logGameSelect').value = gameTitle;
+      }
+    }
+
+    function closeLogModal() {
+      document.getElementById('log-game-modal').classList.add('hidden');
+    }
+
+    // Live search filter
+    document.getElementById('gameSearchInput').addEventListener('input', function (e) {
+      const query = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll('#gamesGrid .poster-card');
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        card.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    });
+
+    // Handle Form Submit
+    function handleLogSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById('logGameSelect').value;
+      const rating = document.getElementById('logRatingSelect').value;
+      alert(`Success! Logged "${title}" with ${rating}★`);
+      closeLogModal();
+    }
+  </script>
+</body>
+>>>>>>> eefea5677b4f9aa72d897e45c3e702358209ca11
 </html>

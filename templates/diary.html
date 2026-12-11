@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends 'base.html' %}
       {% block active_nav %}
       <nav class="nav-links">
@@ -116,4 +117,143 @@
       }
     }
   </script>
+=======
+{% extends 'base.html' %}
+      {% block active_nav %}
+      <nav class="nav-links">
+        <a href="/">Games</a>
+        <a href="/diary" class="active">Diary</a>
+        <a href="/reviews">Review</a>
+      </nav>
+      {% endblock %}
+{% block content %}
+  <!-- Diary Main -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1 style="font-size: 24px; font-weight: 800; color: #fff; margin: 0;">Playthrough Diary</h1>
+        <p style="font-size: 12px; color: var(--lb-muted); margin: 4px 0 0 0;">Chronological history of completed games</p>
+      </div>
+
+      <!-- Live Platform Filter Buttons -->
+      <div style="display: flex; gap: 8px;">
+        <button onclick="filterDiary('all')" class="btn-filter active" id="filter-all">All</button>
+        <button onclick="filterDiary('PC')" class="btn-filter" id="filter-PC">PC</button>
+        <button onclick="filterDiary('PlayStation 5')" class="btn-filter" id="filter-PS5">PS5</button>
+        <button onclick="filterDiary('Steam Deck')" class="btn-filter" id="filter-Deck">Steam Deck</button>
+      </div>
+    </div>
+
+    <!-- Letterboxd Diary Table -->
+    <div class="diary-table-wrapper">
+      <table class="diary-table">
+        <thead>
+          <tr>
+            <th style="width: 120px;">Date</th>
+            <th style="width: 50px;">Cover</th>
+            <th>Name & Year</th>
+            <th style="width: 140px;">Platform</th>
+            <th style="width: 120px;">Rating</th>
+            <th style="width: 60px; text-align: center;">Liked</th>
+          </tr>
+        </thead>
+        <tbody id="diaryTableBody">
+
+          <tr data-platform="PC">
+            <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">2026-10-04</td>
+            <td><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=700&auto=format&fit=crop" class="diary-thumb"></td>
+            <td>
+              <strong style="color: #fff; font-size: 14px;">Baldur's Gate 3</strong>
+              <div style="font-size: 11px; color: var(--lb-muted); font-style: italic; margin-top: 2px;">“Tactician run with wild magic sorcerer.”</div>
+            </td>
+            <td style="font-family: monospace; font-size: 12px;">PC</td>
+            <td><span class="stars">★★★★★</span></td>
+            <td style="text-align: center;"><span class="heart-liked">♥</span></td>
+          </tr>
+
+          <tr data-platform="PlayStation 5">
+            <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">2026-09-22</td>
+            <td><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop" class="diary-thumb"></td>
+            <td>
+              <strong style="color: #fff; font-size: 14px;">Elden Ring</strong>
+              <div style="font-size: 11px; color: var(--lb-muted); font-style: italic; margin-top: 2px;">“Beat Promised Consort Radahn solo!”</div>
+            </td>
+            <td style="font-family: monospace; font-size: 12px;">PlayStation 5</td>
+            <td><span class="stars">★★★★★</span></td>
+            <td style="text-align: center;"><span class="heart-liked">♥</span></td>
+          </tr>
+
+          <tr data-platform="Steam Deck">
+            <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">2026-09-10</td>
+            <td><img src="https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=700&auto=format&fit=crop" class="diary-thumb"></td>
+            <td>
+              <strong style="color: #fff; font-size: 14px;">Hades II</strong>
+            </td>
+            <td style="font-family: monospace; font-size: 12px;">Steam Deck</td>
+            <td><span class="stars">★★★★½</span></td>
+            <td style="text-align: center;"><span class="heart-liked">♥</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <style>
+    .btn-filter {
+      background-color: var(--lb-card);
+      border: 1px solid var(--lb-border);
+      color: var(--lb-muted);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-filter.active, .btn-filter:hover {
+      color: #fff;
+      border-color: var(--lb-green);
+    }
+  </style>
+
+  <!-- JavaScript Filtering Logic -->
+  <script>
+    function filterDiary(platform) {
+      // Update button styles
+      document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter rows
+      const rows = document.querySelectorAll('#diaryTableBody tr');
+      rows.forEach(row => {
+        if (platform === 'all' || row.getAttribute('data-platform') === platform) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function openDiaryLogModal() {
+      const title = prompt('Enter game title to log:');
+      if (title) {
+        const rating = prompt('Rating (e.g. 5.0):', '5.0');
+        const platform = prompt('Platform (e.g. PC, PlayStation 5):', 'PC');
+
+        // Add new row via client-side DOM manipulation
+        const tbody = document.getElementById('diaryTableBody');
+        const newRow = document.createElement('tr');
+        newRow.setAttribute('data-platform', platform);
+        newRow.innerHTML = `
+          <td style="font-family: monospace; font-size: 12px; color: var(--lb-muted);">Today</td>
+          <td><div style="width: 36px; height: 50px; background: #2c3440; border-radius: 4px;"></div></td>
+          <td><strong style="color: #fff; font-size: 14px;">${title}</strong></td>
+          <td style="font-family: monospace; font-size: 12px;">${platform}</td>
+          <td><span class="stars">★ ${rating}</span></td>
+          <td style="text-align: center;"><span class="heart-liked">♥</span></td>
+        `;
+        tbody.prepend(newRow);
+      }
+    }
+  </script>
+>>>>>>> eefea5677b4f9aa72d897e45c3e702358209ca11
 {% endblock %}
